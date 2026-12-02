@@ -5,9 +5,10 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\AreaController;
 use App\Http\Controllers\AuthController;
-
+use App\Http\Controllers\WeatherController;
 // Halaman yang dapat dilihat semua orang
 Route::get('/', [AreaController::class, 'index'])->name('area.index');
+Route::get('/cuaca', [WeatherController::class, 'index']);
 
 // Login
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
