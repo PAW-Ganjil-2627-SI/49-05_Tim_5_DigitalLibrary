@@ -1,6 +1,21 @@
 @extends('layouts.app')
 @section('title', 'Daftar Fasilitas & Area')
 @section('content')
+<nav class="navbar">
+    <a class="navbar-brand" href="{{ route('area.index') }}">
+        Digital Library
+    </a>
+
+    <div class="nav-links">
+        <a href="{{ route('area.index') }}" class="active">
+            Fasilitas & Area
+        </a>
+
+        <a href="{{ url('/cuaca') }}">
+            Prakiraan Cuaca
+        </a>
+    </div>
+</nav>
     <header>
         <div>
             <p class="eyebrow">PERPUSTAKAAN DIGITAL</p>
@@ -13,6 +28,7 @@
                     </a>
                 @endcan
             @endauth
+            </div>
     </header>
     <section class="card table-wrap">
         <table>

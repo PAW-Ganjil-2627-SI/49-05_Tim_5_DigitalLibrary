@@ -8,18 +8,28 @@ class WeatherController extends Controller
 {
     public function index()
     {
-        $response = Http::get(
-            'https://api.bmkg.go.id/publik/prakiraan-cuaca',
-            [
-                'adm4' => '32.04.12.2005'
-            ]
-        );
+        try {
+            $response = Http::connectTimeout(5)
+                ->timeout(10)
+                ->get(
+                    'https://api.bmkg.go.id/publik/prakiraan-cuaca',
+                    ['adm4' => '32.04.12.2005']
+                );
 
-        $json = $response->json();
+            $response->throw();
 
-        $lokasi = $json['lokasi']['desa'];
-$daftar = $json['data'][0]['cuaca'];
+            $json = $response->json();
 
-return view('cuaca', compact('lokasi', 'daftar'));
+            $lokasi = $json['lokasi']['desa'] ?? 'Tidak diketahui';
+            $daftar = $json['data'][0]['cuaca'] ?? [];
+            $error = null;
+
+        } catch (\Exception $e) {
+            $lokasi = 'Tidak tersedia';
+            $daftar = [];
+            $error = 'API BMKG sedang tidak dapat diakses.';
+        }
+
+        return view('cuaca', compact('lokasi', 'daftar', 'error'));
     }
 }
