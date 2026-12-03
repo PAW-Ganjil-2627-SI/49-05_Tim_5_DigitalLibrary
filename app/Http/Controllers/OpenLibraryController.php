@@ -9,13 +9,10 @@ class OpenLibraryController extends Controller
     public function index()
     {
         // Mengambil data buku dari API Open Library
-        $response = Http::get(
-            'https://openlibrary.org/search.json',
-            [
-                'q' => 'laskar pelangi',
-                'limit' => 8
-            ]
-        );
+        $response = Http::timeout(30)->get('https://openlibrary.org/search.json', [
+    'q' => 'laskar pelangi',
+    'limit' => 8
+]); 
 
         // Mengubah response API menjadi JSON
         $json = $response->json();
