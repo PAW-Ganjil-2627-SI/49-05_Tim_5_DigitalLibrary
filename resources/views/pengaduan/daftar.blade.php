@@ -36,6 +36,7 @@
                     <li class="nav-item">
                         <a class="nav-link" href="{{ route('open-library.index') }}">Open Library</a>
                     </li>
+                    <li class="nav-item"><a class="nav-link" href="{{ route('penerbit.index') }}">Penerbit</a></li>
                     @auth
                         <li class="nav-item">
                             <form action="{{ route('logout') }}" method="POST">

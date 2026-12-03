@@ -7,6 +7,8 @@ use Illuminate\Support\Facades\Gate;
 use App\Models\User;
 use App\Models\Area;
 use App\Policies\AreaPolicy;
+use App\Models\Penerbit;
+use App\Policies\PenerbitPolicy;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -43,6 +45,12 @@ class AppServiceProvider extends ServiceProvider
 
         Gate::define('hapus-area', function (User $user) {
             return $user->hasRole('admin');
+        }); 
+        // Policy & Gate Modul Penerbit (M. Rizki)
+        Gate::policy(Penerbit::class, PenerbitPolicy::class);
+
+        Gate::define('manage-penerbit', function (User $user) {
+            return $user->hasRole('admin', 'petugas');
         });
     }
 }

@@ -39,6 +39,7 @@
                     <li class="nav-item">
                         <a class="nav-link active" href="{{ route('open-library.index') }}">Open Library</a>
                     </li>
+                    <li class="nav-item"><a class="nav-link" href="{{ route('penerbit.index') }}">Penerbit</a></li>
                     @auth
                         <li class="nav-item d-flex align-items-center ms-2">
                             <span class="navbar-text text-light me-2">

@@ -6,6 +6,8 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\OpenLibraryController;
 use App\Http\Controllers\AreaController;
 use App\Http\Controllers\WeatherController;
+use App\Http\Controllers\PenerbitController;
+use App\Http\Controllers\PenerbitApiController;
 
 
 // ========================================
@@ -139,3 +141,15 @@ Route::middleware('auth')->group(function () {
     });
 
 });
+// ==========================================
+// MODUL PENERBIT (M. Rizki)
+// ==========================================
+Route::middleware('auth')->group(function () {
+    Route::get('/penerbit', [PenerbitController::class, 'index'])->can('manage-penerbit')->name('penerbit.index');
+    Route::get('/penerbit/create', [PenerbitController::class, 'create'])->can('manage-penerbit')->name('penerbit.create');
+    Route::post('/penerbit', [PenerbitController::class, 'store'])->can('manage-penerbit')->name('penerbit.store');
+    Route::get('/penerbit/{penerbit}/edit', [PenerbitController::class, 'edit'])->can('update', 'penerbit')->name('penerbit.edit');
+    Route::put('/penerbit/{penerbit}', [PenerbitController::class, 'update'])->can('update', 'penerbit')->name('penerbit.update');
+    Route::delete('/penerbit/{penerbit}', [PenerbitController::class, 'destroy'])->can('delete', 'penerbit')->name('penerbit.destroy');
+});
+Route::get('/penerbit/referensi', [PenerbitApiController::class, 'index'])->name('penerbit.referensi');
