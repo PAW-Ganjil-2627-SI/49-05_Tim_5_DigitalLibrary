@@ -35,6 +35,24 @@
                             Daftar Aduan
                         </a>
                     </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ route('area.index') }}">
+                            Fasilitas &amp; Area
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ route('cuaca.index') }}">
+                            Prakiraan Cuaca
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ route('open-library.index') }}">
+                            Open Library
+                        </a>
+                    </li>
                 </ul>
             </div>
         </div>
@@ -81,3 +99,4 @@
 
 </body>
 </html>
+

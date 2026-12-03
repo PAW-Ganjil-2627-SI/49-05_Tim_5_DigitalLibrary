@@ -5,6 +5,8 @@ namespace App\Providers;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\Gate;
 use App\Models\User;
+use App\Models\Area;
+use App\Policies\AreaPolicy;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -15,6 +17,7 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        // Gate Modul Pengaduan (Kelompok)
         Gate::define('akses-pengaduan', function (User $user) {
             return $user->hasRole('admin', 'customer');
         });
@@ -25,6 +28,21 @@ class AppServiceProvider extends ServiceProvider
 
         Gate::define('akses-customer', function (User $user) {
             return $user->hasRole('customer');
+        });
+
+        // Policy & Gate Modul Fasilitas dan Area (Willbert)
+        Gate::policy(Area::class, AreaPolicy::class);
+
+        Gate::define('tambah-area', function (User $user) {
+            return $user->hasRole('admin', 'petugas');
+        });
+
+        Gate::define('edit-area', function (User $user) {
+            return $user->hasRole('admin', 'petugas');
+        });
+
+        Gate::define('hapus-area', function (User $user) {
+            return $user->hasRole('admin');
         });
     }
 }
