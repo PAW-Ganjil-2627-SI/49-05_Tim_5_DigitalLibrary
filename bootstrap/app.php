@@ -19,6 +19,7 @@ return Application::configure(basePath: dirname(__DIR__))
 
         // Mengarahkan pengguna yang belum login
         $middleware->redirectGuestsTo(fn () => route('login'));
+        $middleware->redirectUsersTo(fn () => route('area.index'));
 
     })
     ->withExceptions(function (Exceptions $exceptions): void {

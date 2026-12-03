@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -16,9 +17,7 @@
                 Perpustakaan Digital
             </a>
 
-            <button class="navbar-toggler" type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#navbarNav">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
 
@@ -53,6 +52,21 @@
                             Open Library
                         </a>
                     </li>
+                    @auth
+                        <li class="nav-item d-flex align-items-center ms-2">
+                            <span class="navbar-text text-light me-2">
+                                {{ auth()->user()->username }} ({{ ucfirst(auth()->user()->role) }})
+                            </span>
+                            <form class="d-inline" action="{{ route('logout') }}" method="POST">
+                                @csrf
+                                <button type="submit" class="btn btn-sm btn-outline-light">Logout</button>
+                            </form>
+                        </li>
+                    @else
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ route('login') }}">Login</a>
+                        </li>
+                    @endauth
                 </ul>
             </div>
         </div>
@@ -72,31 +86,29 @@
                     </p>
 
                     <p class="mb-4">
-                        Perpustakaan Digital menyediakan layanan untuk memudahkan pengguna mencari, melihat, dan mengakses berbagai koleksi buku secara online. 
+                        Perpustakaan Digital menyediakan layanan untuk memudahkan pengguna mencari, melihat, dan
+                        mengakses berbagai koleksi buku secara online.
                         Melalui sistem ini, pengguna dapat menemukan informasi buku dengan lebih cepat dan praktis.
                     </p>
 
-                    <a href="#form-pengaduan"
-                        class="btn btn-primary px-4 py-2">
+                    <a href="#form-pengaduan" class="btn btn-primary px-4 py-2">
                         Buat Pengaduan
                     </a>
                 </div>
 
                 <div class="col-md-5 text-center">
-                    <img src="{{ asset('assets/Perpus.png') }}"
-                        alt="Laundry Kel 11"
-                        class="img-fluid rounded"
+                    <img src="{{ asset('assets/Perpus.png') }}" alt="Laundry Kel 11" class="img-fluid rounded"
                         style="max-height: 300px;">
                 </div>
 
             </div>
         </div>
     </section>
-    
+
     @include('pengaduan.form')
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
-</html>
 
+</html>

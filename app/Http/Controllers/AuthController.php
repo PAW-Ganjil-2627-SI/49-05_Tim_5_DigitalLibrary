@@ -10,8 +10,11 @@ class AuthController extends Controller
     // Menampilkan halaman login
     public function showLogin()
     {
-        if (Auth::check()) {
-            return redirect()->route('pengaduan.daftar');
+    if (Auth::check()) {
+            if (in_array(Auth::user()->role, ['admin', 'petugas'])) {
+                return redirect()->route('area.index');
+            }
+            return redirect()->route('home');
         }
 
         return view('auth.login');
@@ -25,12 +28,19 @@ class AuthController extends Controller
             'password' => ['required', 'string'],
         ]);
 
-        if (Auth::attempt($credentials, $request->boolean('remember'))) {
+       if (Auth::attempt($credentials, $request->boolean('remember'))) {
             $request->session()->regenerate();
+            $user = Auth::user();
+
+          if (in_array($user->role, ['admin', 'petugas'])) {
+                return redirect()
+                    ->route('area.index')
+                    ->with('success', 'Selamat datang, ' . $user->username . '!');
+            }
 
             return redirect()
-                ->intended(route('pengaduan.daftar'))
-                ->with('success', 'Selamat datang, ' . Auth::user()->username . '!');
+                ->route('home')
+                ->with('success', 'Selamat datang, ' . $user->username . '!');
         }
 
         return back()

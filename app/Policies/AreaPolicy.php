@@ -4,7 +4,6 @@ namespace App\Policies;
 
 use App\Models\Area;
 use App\Models\User;
-use Illuminate\Auth\Access\Response;
 
 class AreaPolicy
 {
@@ -29,7 +28,7 @@ class AreaPolicy
      */
     public function create(User $user): bool
     {
-        return in_array($user->role, ['admin', 'petugas']);
+        return $user->hasRole('admin', 'petugas');
     }
 
     /**
@@ -37,7 +36,7 @@ class AreaPolicy
      */
     public function update(User $user, Area $area): bool
     {
-        return in_array($user->role, ['admin', 'petugas']);
+        return $user->hasRole('admin', 'petugas');
     }
 
     /**
@@ -45,7 +44,7 @@ class AreaPolicy
      */
     public function delete(User $user, Area $area): bool
     {
-        return $user->role === 'admin';
+        return $user->hasRole('admin');
     }
 
     /**
