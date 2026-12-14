@@ -9,6 +9,9 @@ use App\Models\Area;
 use App\Policies\AreaPolicy;
 use App\Models\Penerbit;
 use App\Policies\PenerbitPolicy;
+use App\Models\Anggota;
+use App\Policies\AnggotaPolicy;
+use Illuminate\Pagination\Paginator;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -19,6 +22,12 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        // Modul Anggota & Kartu (Jek)
+        Paginator::useBootstrapFive();
+        Gate::policy(Anggota::class, AnggotaPolicy::class);
+        Gate::define('kelola-anggota', fn (User $user) => $user->hasRole('admin'));
+        Gate::define('kartu-saya', fn (User $user) => $user->hasRole('anggota') && $user->nomor_kartu !== null);
+
         // Gate Modul Pengaduan (Kelompok)
         Gate::define('akses-pengaduan', function (User $user) {
             return $user->hasRole('admin', 'customer');

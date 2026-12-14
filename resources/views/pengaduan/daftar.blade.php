@@ -12,71 +12,7 @@
 
 <body>
 
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-        <div class="container">
-
-            <a class="navbar-brand fw-bold" href="{{ url('/') }}">
-                Perpustakaan Digital
-            </a>
-
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
-                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-
-                <span class="navbar-toggler-icon"></span>
-            </button>
-
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ route('area.index') }}">Fasilitas &amp; Area</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ route('cuaca.index') }}">Prakiraan Cuaca</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ route('open-library.index') }}">Open Library</a>
-                    </li>
-                    <li class="nav-item"><a class="nav-link" href="{{ route('penerbit.index') }}">Penerbit</a></li>
-                    @auth
-                        <li class="nav-item">
-                            <form action="{{ route('logout') }}" method="POST">
-                                @csrf
-
-                                <button type="submit" class="nav-link">
-                                    Logout ({{ Auth::user()->username }})
-                                </button>
-                            </form>
-                        </li>
-                    @else
-                        <li class="nav-item">
-                            <a class="nav-link" href="{{ route('login') }}">
-                                Login
-                            </a>
-                        </li>
-                    @endauth
-
-                    <li class="nav-item">
-                        <a @class([
-                            'nav-link',
-                            'active' => request()->is('/')
-                        ]) href="{{ url('/') }}">
-                            Beranda
-                        </a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a @class([
-                            'nav-link',
-                            'active' => request()->is('daftar-aduan')
-                        ])    href="{{ route('pengaduan.daftar') }}">
-                            Daftar Aduan
-                        </a>
-                    </li>
-
-                </ul>
-            </div>
-        </div>
-    </nav>
+    @include('partials.navbar')
 
     <main class="container py-5">
 

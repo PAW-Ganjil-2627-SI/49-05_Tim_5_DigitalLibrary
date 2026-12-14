@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\User;
+use App\Models\Anggota;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use LogicException;
@@ -30,6 +31,22 @@ class DatabaseSeeder extends Seeder
                     ]
                 );
             }
+
+            Anggota::firstOrCreate(
+                ['nomor_kartu' => '2301010002'],
+                [
+                    'nama_anggota' => 'AZ ZAKY MUHARRAM',
+                    'tipe_keanggotaan' => 'Mahasiswa',
+                    'status_id_card' => 'Belum Dicetak',
+                    'tanggal_daftar' => now()->toDateString(),
+                    'masa_berlaku' => now()->addYears(4)->toDateString(),
+                ]
+            );
+
+            User::firstOrCreate(
+                ['username' => 'jaky'],
+                ['password' => 'anggota123', 'role' => 'anggota', 'nomor_kartu' => '2301010002']
+            );
         });
     }
 }

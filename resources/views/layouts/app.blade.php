@@ -9,21 +9,7 @@
 </head>
 
 <body>
-    <nav><a href="{{ route('home') }}">Perpustakaan Digital</a>
-        <div>
-            <a href="{{ route('home') }}">Beranda</a>
-            <a href="{{ route('area.index') }}">Fasilitas &amp; Area</a>
-            <a href="{{ route('cuaca.index') }}">Prakiraan Cuaca</a>
-            <a href="{{ route('open-library.index') }}">Open Library</a>
-            @auth
-                <span>{{ auth()->user()->username }} ({{ ucfirst(auth()->user()->role) }})</span>
-                <form class="inline" action="{{ route('logout') }}" method="POST">
-                    @csrf
-                    <button type="submit">Logout</button>
-                </form>
-            @endauth
-        </div>
-    </nav>
+    @include('partials.navbar')
     <main>
         @if(session('success'))
         <p class="success" role="status">{{ session('success') }}</p>@endif

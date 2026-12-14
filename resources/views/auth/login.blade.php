@@ -9,6 +9,7 @@
 </head>
 
 <body class="bg-light">
+@include('partials.navbar')
 
 <section class="py-5">
     <div class="container">

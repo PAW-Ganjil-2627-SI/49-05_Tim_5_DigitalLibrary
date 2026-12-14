@@ -153,3 +153,43 @@ Route::middleware('auth')->group(function () {
     Route::delete('/penerbit/{penerbit}', [PenerbitController::class, 'destroy'])->can('delete', 'penerbit')->name('penerbit.destroy');
 });
 Route::get('/penerbit/referensi', [PenerbitApiController::class, 'index'])->name('penerbit.referensi');
+
+// ==========================================
+// MODUL ANGGOTA & KARTU (Jek)
+// ==========================================
+Route::get('/anggota', [\App\Http\Controllers\AnggotaController::class, 'index'])->name('anggota.index');
+Route::get('/cari-buku', [\App\Http\Controllers\PencarianBukuController::class, 'index'])->name('buku.cari');
+
+Route::middleware('auth')->group(function () {
+    // Gate: khusus anggota yang punya kartu
+    Route::get('/kartu-saya', [\App\Http\Controllers\AnggotaController::class, 'kartuSaya'])
+        ->name('anggota.kartu-saya')
+        ->can('kartu-saya');
+
+    // Policy: admin (siapa pun) atau anggota (kartu sendiri)
+    Route::get('/anggota/{anggota}/cetak', [\App\Http\Controllers\AnggotaController::class, 'cetak'])
+        ->name('anggota.cetak')
+        ->can('cetak', 'anggota');
+
+    // Di dalam auth: dibatasi lagi berdasarkan peran
+    Route::middleware('role:admin')->group(function () {
+        // Gate
+        Route::get('/anggota/tambah', [\App\Http\Controllers\AnggotaController::class, 'create'])
+            ->name('anggota.create')
+            ->can('kelola-anggota');
+        Route::post('/anggota', [\App\Http\Controllers\AnggotaController::class, 'store'])
+            ->name('anggota.store')
+            ->can('kelola-anggota');
+
+        // Policy
+        Route::get('/anggota/{anggota}/edit', [\App\Http\Controllers\AnggotaController::class, 'edit'])
+            ->name('anggota.edit')
+            ->can('update', 'anggota');
+        Route::put('/anggota/{anggota}', [\App\Http\Controllers\AnggotaController::class, 'update'])
+            ->name('anggota.update')
+            ->can('update', 'anggota');
+        Route::delete('/anggota/{anggota}', [\App\Http\Controllers\AnggotaController::class, 'destroy'])
+            ->name('anggota.destroy')
+            ->can('delete', 'anggota');
+    });
+});
