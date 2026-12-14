@@ -1,6 +1,8 @@
+
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Models\Pengaduan;
 use App\Http\Controllers\PengaduanController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\OpenLibraryController;
@@ -35,7 +37,7 @@ Route::middleware('guest')->group(function () {
 
 
 // ========================================
-// OPEN LIBRARY API
+// OPEN LIBRARY
 // ========================================
 
 Route::get('/open-library', [OpenLibraryController::class, 'index'])
@@ -51,6 +53,27 @@ Route::get('/area', [AreaController::class, 'index'])
 
 Route::get('/cuaca', [WeatherController::class, 'index'])
     ->name('cuaca.index');
+
+
+// ========================================
+// PUBLIC API PENGADUAN
+// ========================================
+
+Route::get('/api/pengaduan', function () {
+
+    $data = Pengaduan::select(
+        'id',
+        'kategori',
+        'status'
+    )->get();
+
+    return response()->json([
+        'status' => 'success',
+        'message' => 'Data pengaduan berhasil diambil',
+        'data' => $data
+    ]);
+
+});
 
 
 // ========================================
@@ -70,17 +93,21 @@ Route::middleware('auth')->group(function () {
 
     Route::middleware('can:akses-pengaduan')->group(function () {
 
+        // DAFTAR ADUAN
         Route::get('/daftar-aduan', [PengaduanController::class, 'daftar'])
             ->name('pengaduan.daftar');
 
+        // EDIT PENGADUAN
         Route::get('/pengaduan/{pengaduan}/edit', [PengaduanController::class, 'edit'])
             ->name('pengaduan.edit')
             ->can('update', 'pengaduan');
 
+        // UPDATE PENGADUAN
         Route::put('/pengaduan/{pengaduan}', [PengaduanController::class, 'update'])
             ->name('pengaduan.update')
             ->can('update', 'pengaduan');
 
+        // DELETE PENGADUAN
         Route::delete('/pengaduan/{pengaduan}', [PengaduanController::class, 'destroy'])
             ->name('pengaduan.destroy')
             ->can('delete', 'pengaduan');
