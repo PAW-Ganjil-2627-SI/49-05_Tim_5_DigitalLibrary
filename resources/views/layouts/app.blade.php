@@ -15,6 +15,7 @@
             <a href="{{ route('area.index') }}">Fasilitas &amp; Area</a>
             <a href="{{ route('cuaca.index') }}">Prakiraan Cuaca</a>
             <a href="{{ route('open-library.index') }}">Open Library</a>
+            <a href="{{ route('anggota.index') }}">Anggota</a>
             @auth
                 <span>{{ auth()->user()->username }} ({{ ucfirst(auth()->user()->role) }})</span>
                 <form class="inline" action="{{ route('logout') }}" method="POST">
