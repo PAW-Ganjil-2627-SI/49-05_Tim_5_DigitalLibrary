@@ -21,7 +21,7 @@
 <div class="row">
     <div class="col-md-6 mb-3">
         <label class="form-label">Email</label>
-        <input type="email" class="form-control @error('email') is-invalid @enderror" name="email"
+        <input type="email" class="form-control @error('email') is-invalid @enderror" name="email" required
                value="{{ old('email', $anggota?->email) }}">
         @error('email')
             <div class="invalid-feedback">{{ $message }}</div>
@@ -29,7 +29,7 @@
     </div>
     <div class="col-md-6 mb-3">
         <label class="form-label">No. HP</label>
-        <input type="text" class="form-control @error('no_hp') is-invalid @enderror" name="no_hp"
+        <input type="text" class="form-control @error('no_hp') is-invalid @enderror" name="no_hp" required
                value="{{ old('no_hp', $anggota?->no_hp) }}">
         @error('no_hp')
             <div class="invalid-feedback">{{ $message }}</div>
@@ -39,7 +39,7 @@
 
 <div class="mb-3">
     <label class="form-label">Alamat</label>
-    <textarea class="form-control @error('alamat') is-invalid @enderror" name="alamat" rows="2">{{ old('alamat', $anggota?->alamat) }}</textarea>
+    <textarea class="form-control @error('alamat') is-invalid @enderror" name="alamat" required rows="2">{{ old('alamat', $anggota?->alamat) }}</textarea>
     @error('alamat')
         <div class="invalid-feedback">{{ $message }}</div>
     @enderror
@@ -75,7 +75,7 @@
 <div class="row">
     <div class="col-md-6 mb-3">
         <label class="form-label">Tanggal Daftar</label>
-        <input type="date" class="form-control @error('tanggal_daftar') is-invalid @enderror" name="tanggal_daftar"
+        <input type="date" class="form-control @error('tanggal_daftar') is-invalid @enderror" name="tanggal_daftar" required
                value="{{ old('tanggal_daftar', $anggota?->tanggal_daftar?->format('Y-m-d')) }}">
         @error('tanggal_daftar')
             <div class="invalid-feedback">{{ $message }}</div>
@@ -83,7 +83,7 @@
     </div>
     <div class="col-md-6 mb-3">
         <label class="form-label">Masa Berlaku Kartu</label>
-        <input type="date" class="form-control @error('masa_berlaku') is-invalid @enderror" name="masa_berlaku"
+        <input type="date" class="form-control @error('masa_berlaku') is-invalid @enderror" name="masa_berlaku" required
                value="{{ old('masa_berlaku', $anggota?->masa_berlaku?->format('Y-m-d')) }}">
         @error('masa_berlaku')
             <div class="invalid-feedback">{{ $message }}</div>

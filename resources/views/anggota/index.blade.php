@@ -7,22 +7,12 @@
 
 <div class="custom-card-box">
     <div class="d-flex justify-content-between align-items-center mb-3">
-        <h1 class="h3 mb-0">Sistem Manajemen Perpustakaan Digital</h1>
-        <div>
-                <a href="{{ route('home') }}" class="btn btn-outline-secondary btn-sm me-2">Beranda</a>
-                <a href="{{ route('buku.cari') }}" class="btn btn-outline-secondary btn-sm me-2">Cari Buku</a>
-            @if($user)
-                <span class="me-2 text-muted">Halo, {{ $user->username }} ({{ $user->role }})</span>
-                @can('kartu-saya')
-                    <a href="{{ route('anggota.kartu-saya') }}" class="btn btn-outline-primary btn-sm">Kartu Saya</a>
-                @endcan
-                <form action="{{ route('logout') }}" method="POST" class="d-inline">
-                    @csrf
-                    <button type="submit" class="btn btn-outline-danger btn-sm">Logout</button>
-                </form>
-            @else
-                <a href="{{ route('login') }}" class="btn btn-outline-primary btn-sm">Login</a>
-            @endif
+        <h1 class="h3 fw-bold mb-0">Data Anggota</h1>
+        <div class="d-flex gap-2">
+            <a href="{{ route('buku.cari') }}" class="btn btn-outline-secondary btn-sm">Cari Buku</a>
+            @can('kartu-saya')
+                <a href="{{ route('anggota.kartu-saya') }}" class="btn btn-outline-primary btn-sm">Kartu Saya</a>
+            @endcan
         </div>
     </div>
 

@@ -10,11 +10,11 @@
             background-color: #f4f6f9;
             color: #333;
             margin: 0;
-            padding: 20px;
+            padding: 0;
         }
         .container {
             max-width: 1150px;
-            margin: 0 auto;
+            margin: 20px auto;
             background: #fff;
             padding: 20px;
             border-radius: 8px;
@@ -100,15 +100,11 @@
     </style>
 </head>
 <body>
+@include('partials.navbar')
 
 <div class="container">
     <div class="header-top">
         <h2>📚 Daftar Data Penerbit - Perpustakaan Digital</h2>
-
-        <form action="{{ route('logout') }}" method="POST" style="margin: 0;">
-            @csrf
-            <button type="submit" class="btn-logout">🚪 Logout</button>
-        </form>
     </div>
 
     @if(session('success'))

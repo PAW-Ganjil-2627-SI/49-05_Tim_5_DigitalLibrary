@@ -51,13 +51,13 @@ class Anggota extends Model
     {
         $rules = [
             'nama_anggota'     => ['required', 'string', 'max:100'],
-            'email'            => ['nullable', 'email', 'max:100'],
-            'no_hp'            => ['nullable', 'regex:/^[0-9+\-\s]{8,20}$/'],
-            'alamat'           => ['nullable', 'string', 'max:255'],
+            'email'            => ['required', 'email', 'max:100'],
+            'no_hp'            => ['required', 'regex:/^[0-9+\-\s]{8,20}$/'],
+            'alamat'           => ['required', 'string', 'max:255'],
             'tipe_keanggotaan' => ['required', Rule::in(self::TIPE)],
             'status_id_card'   => ['required', Rule::in(self::STATUS)],
-            'tanggal_daftar'   => ['nullable', 'date'],
-            'masa_berlaku'     => ['nullable', 'date'],
+            'tanggal_daftar'   => ['required', 'date'],
+            'masa_berlaku'     => ['required', 'date'],
         ];
 
         if ($isCreate) {

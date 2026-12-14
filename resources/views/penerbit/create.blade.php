@@ -10,11 +10,11 @@
             background-color: #f4f6f9;
             color: #333;
             margin: 0;
-            padding: 20px;
+            padding: 0;
         }
         .container {
             max-width: 600px;
-            margin: 0 auto;
+            margin: 20px auto;
             background: #fff;
             padding: 25px;
             border-radius: 8px;
@@ -73,6 +73,7 @@
     </style>
 </head>
 <body>
+@include('partials.navbar')
 
 <div class="container">
     <h2>➕ Tambah Penerbit Baru</h2>
