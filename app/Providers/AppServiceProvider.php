@@ -15,14 +15,12 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-        Gate::define('akses-pengaduan', function (User $user) {
-            return $user->hasRole('admin', 'customer');
-        });
-
-        Gate::define('kelola-aduan', function (User $user) {
+        // Hak akses untuk mengelola katalog buku
+        Gate::define('kelola-katalog', function (User $user) {
             return $user->hasRole('admin');
         });
 
+        // Hak akses untuk customer
         Gate::define('akses-customer', function (User $user) {
             return $user->hasRole('customer');
         });

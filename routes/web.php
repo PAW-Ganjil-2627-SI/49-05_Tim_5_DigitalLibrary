@@ -1,110 +1,151 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\PengaduanController;
+
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\OpenLibraryController;
+use App\Http\Controllers\BukuController;
+use App\Http\Controllers\PengarangController;
+use App\Http\Controllers\KategoriController;
+use App\Http\Controllers\PeminjamanController;
+use App\Http\Controllers\AdminPeminjamanController;
 
 
-// ========================================
-// HALAMAN UTAMA
-// ========================================
+/*
+|--------------------------------------------------------------------------
+| Halaman Utama
+|--------------------------------------------------------------------------
+*/
 
-Route::get('/', [PengaduanController::class, 'index'])
-    ->name('home');
-
-Route::post('/pengaduan', [PengaduanController::class, 'store'])
-    ->name('pengaduan.store');
+Route::get('/', function () {
+    return redirect()->route('buku.index');
+})->name('home');
 
 
-// ========================================
-// LOGIN
-// ========================================
+/*
+|--------------------------------------------------------------------------
+| Autentikasi
+|--------------------------------------------------------------------------
+*/
 
 Route::middleware('guest')->group(function () {
-
     Route::get('/login', [AuthController::class, 'showLogin'])
         ->name('login');
 
     Route::post('/login', [AuthController::class, 'login'])
         ->name('login.proses');
-
 });
 
 
-// ========================================
-// OPEN LIBRARY API
-// ========================================
+Route::post('/logout', [AuthController::class, 'logout'])
+    ->middleware('auth')
+    ->name('logout');
+
+
+/*
+|--------------------------------------------------------------------------
+| Open Library
+|--------------------------------------------------------------------------
+*/
 
 Route::get('/open-library', [OpenLibraryController::class, 'index'])
-    ->name('open-library.index');
+    ->name('open-library');
 
 
-// ========================================
-// ROUTE YANG MEMERLUKAN LOGIN
-// ========================================
+/*
+|--------------------------------------------------------------------------
+| Route untuk Pengguna yang Sudah Login
+|--------------------------------------------------------------------------
+*/
 
 Route::middleware('auth')->group(function () {
 
-    // LOGOUT
-    Route::post('/logout', [AuthController::class, 'logout'])
-        ->name('logout');
+    // Katalog Buku
+    Route::get('/buku', [BukuController::class, 'index'])
+        ->name('buku.index');
+
+    Route::get('/buku/{buku}', [BukuController::class, 'show'])
+        ->name('buku.show');
 
 
-    // ========================================
-    // AKSES PENGADUAN
-    // ========================================
+    /*
+    |--------------------------------------------------------------------------
+    | Khusus Admin
+    |--------------------------------------------------------------------------
+    */
 
-    Route::middleware('can:akses-pengaduan')->group(function () {
+    Route::middleware('can:kelola-katalog')->group(function () {
 
-        // DAFTAR ADUAN
-        Route::get('/daftar-aduan', [PengaduanController::class, 'daftar'])
-            ->name('pengaduan.daftar');
+        // CRUD Buku
+        Route::get('/buku/create', [BukuController::class, 'create'])
+            ->name('buku.create');
 
+        Route::post('/buku', [BukuController::class, 'store'])
+            ->name('buku.store');
 
-        // EDIT PENGADUAN
-        Route::get('/pengaduan/{pengaduan}/edit', [PengaduanController::class, 'edit'])
-            ->name('pengaduan.edit')
-            ->can('update', 'pengaduan');
+        Route::get('/buku/{buku}/edit', [BukuController::class, 'edit'])
+            ->name('buku.edit');
 
+        Route::put('/buku/{buku}', [BukuController::class, 'update'])
+            ->name('buku.update');
 
-        // UPDATE PENGADUAN
-        Route::put('/pengaduan/{pengaduan}', [PengaduanController::class, 'update'])
-            ->name('pengaduan.update')
-            ->can('update', 'pengaduan');
+        Route::delete('/buku/{buku}', [BukuController::class, 'destroy'])
+            ->name('buku.destroy');
 
+        // Pengarang dan Kategori
+        Route::resource('pengarang', PengarangController::class);
+        Route::resource('kategori', KategoriController::class);
 
-        // DELETE PENGADUAN
-        Route::delete('/pengaduan/{pengaduan}', [PengaduanController::class, 'destroy'])
-            ->name('pengaduan.destroy')
-            ->can('delete', 'pengaduan');
-
-    });
-
-
-    // ========================================
-    // DASHBOARD ADMIN
-    // ========================================
-
-    Route::middleware('can:kelola-aduan')->group(function () {
-
+        // Dashboard Admin
         Route::get('/admin/dashboard', function () {
-            return 'Halaman khusus Admin';
+            return redirect()->route('buku.index');
         })->name('admin.dashboard');
 
+        // Kelola Peminjaman
+        Route::get('/admin/peminjaman', [AdminPeminjamanController::class, 'index'])
+            ->name('admin.peminjaman.index');
+
+        Route::patch('/admin/peminjaman/{id}/setujui', [AdminPeminjamanController::class, 'setujui'])
+            ->name('admin.peminjaman.setujui');
+
+        Route::patch('/admin/peminjaman/{id}/tolak', [AdminPeminjamanController::class, 'tolak'])
+            ->name('admin.peminjaman.tolak');
+
+        Route::patch('/admin/peminjaman/{id}/konfirmasi-pengembalian', [AdminPeminjamanController::class, 'konfirmasiPengembalian'])
+            ->name('admin.peminjaman.konfirmasi-pengembalian');
     });
 
 
-    // ========================================
-    // DASHBOARD CUSTOMER
-    // ========================================
+    /*
+    |--------------------------------------------------------------------------
+    | Khusus Customer
+    |--------------------------------------------------------------------------
+    */
 
     Route::middleware('can:akses-customer')->group(function () {
 
+        // Dashboard Customer
         Route::get('/customer/dashboard', function () {
-            return 'Halaman khusus Customer';
+            return redirect()->route('buku.index');
         })->name('customer.dashboard');
 
+        // Peminjaman
+        Route::get('/customer/peminjaman', [PeminjamanController::class, 'index'])
+            ->name('customer.peminjaman.index');
+
+        Route::get('/customer/peminjaman/create', [PeminjamanController::class, 'create'])
+            ->name('customer.peminjaman.create');
+
+        Route::post('/customer/peminjaman', [PeminjamanController::class, 'store'])
+            ->name('customer.peminjaman.store');
+
+        // Pengajuan Pengembalian
+        Route::patch('/customer/peminjaman/{id}/kembalikan', [PeminjamanController::class, 'kembalikan'])
+            ->name('customer.peminjaman.kembalikan');
+
+        // Riwayat Peminjaman
+        Route::get('/customer/riwayat-peminjaman', [PeminjamanController::class, 'riwayat'])
+            ->name('customer.peminjaman.riwayat');
     });
 
 });

@@ -8,22 +8,26 @@ class OpenLibraryController extends Controller
 {
     public function index()
     {
-        // Mengambil data buku dari API Open Library
-        $response = Http::timeout(30)->get('https://openlibrary.org/search.json', [
-    'q' => 'laskar pelangi',
-    'limit' => 8
-]); 
+        $response = Http::timeout(30)->get(
+            'https://openlibrary.org/search.json',
+            [
+                'q' => 'laskar pelangi',
+                'limit' => 8,
+            ]
+        );
 
-        // Mengubah response API menjadi JSON
+        if ($response->failed()) {
+            return view('open-library', [
+                'books' => [],
+                'total' => 0,
+            ]);
+        }
+
         $json = $response->json();
 
-        // Mengambil daftar buku
         $books = $json['docs'] ?? [];
-
-        // Mengambil jumlah buku
         $total = $json['numFound'] ?? 0;
 
-        // Mengirim data ke halaman Blade
         return view('open-library', compact('books', 'total'));
     }
 }
