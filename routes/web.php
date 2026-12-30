@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AreaController;
 use App\Http\Controllers\PenerbitController;
+use App\Http\Controllers\PengaduanController;
 
 
 // ========================================
@@ -85,9 +86,7 @@ Route::middleware('auth')->group(function () {
 
     Route::middleware('can:kelola-aduan')->group(function () {
 
-        Route::get('/admin/dashboard', function () {
-            return 'Halaman khusus Admin';
-        })->name('admin.dashboard');
+        Route::redirect('/admin/dashboard', '/daftar-aduan')->name('admin.dashboard');
 
     });
 
@@ -98,9 +97,7 @@ Route::middleware('auth')->group(function () {
 
     Route::middleware('can:akses-customer')->group(function () {
 
-        Route::get('/customer/dashboard', function () {
-            return 'Halaman khusus Customer';
-        })->name('customer.dashboard');
+        Route::redirect('/customer/dashboard', '/daftar-aduan')->name('customer.dashboard');
 
     });
 
@@ -189,4 +186,17 @@ Route::middleware('auth')->group(function () {
             ->can('update', 'book')
             ->name('books.update');
     });
+});
+
+// ==========================================
+// MODUL PENGADUAN
+// ==========================================
+Route::get('/pengaduan', [PengaduanController::class, 'index'])->name('pengaduan.index');
+Route::post('/pengaduan', [PengaduanController::class, 'store'])->name('pengaduan.store');
+
+Route::middleware(['auth', 'can:akses-pengaduan'])->group(function () {
+    Route::get('/daftar-aduan', [PengaduanController::class, 'daftar'])->name('pengaduan.daftar');
+    Route::get('/pengaduan/{pengaduan}/edit', [PengaduanController::class, 'edit'])->can('update', 'pengaduan')->name('pengaduan.edit');
+    Route::put('/pengaduan/{pengaduan}', [PengaduanController::class, 'update'])->can('update', 'pengaduan')->name('pengaduan.update');
+    Route::delete('/pengaduan/{pengaduan}', [PengaduanController::class, 'destroy'])->can('delete', 'pengaduan')->name('pengaduan.destroy');
 });

@@ -1,18 +1,8 @@
-<!DOCTYPE html>
-<html lang="id">
+@extends('layouts.katalog')
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Beranda - Perpustakaan Digital</title>
+@section('title', 'Buat Pengaduan')
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-
-<body>
-
-    @include('partials.navbar')
-
+@section('content')
     <section class="py-5">
         <div class="container">
             <div class="row align-items-center g-4">
@@ -38,7 +28,7 @@
                 </div>
 
                 <div class="col-md-5 text-center">
-                    <img src="{{ asset('assets/Perpus.png') }}" alt="Laundry Kel 11" class="img-fluid rounded"
+                    <img src="{{ asset('assets/Perpus.png') }}" alt="Perpustakaan Digital" class="img-fluid rounded"
                         style="max-height: 300px;">
                 </div>
 
@@ -47,9 +37,4 @@
     </section>
 
     @include('pengaduan.form')
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-
-</body>
-
-</html>
+@endsection

@@ -15,6 +15,11 @@ class DatabaseSeeder extends Seeder
         // Modul Katalog & Buku (Nada)
         $this->call(BukuSeeder::class);
 
+        // Akun demo tidak dibuat di server produksi
+        if (app()->isProduction()) {
+            return;
+        }
+
         // Provide accounts for both modules without resetting existing credentials.
        DB::transaction(function () {
             $accounts = [

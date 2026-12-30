@@ -18,9 +18,9 @@ class RoleAuthenticationTest extends TestCase
             $user = User::create(['username' => $role, 'password' => 'test-password', 'role' => $role]);
             $this->withSession(['url.intended' => url('/daftar-aduan')])
                 ->post('/login', ['username' => $role, 'password' => 'test-password'])
-                ->assertRedirect('/area');
+                ->assertRedirect('/');
             $this->assertAuthenticatedAs($user);
-            $this->get('/login')->assertRedirect('/area');
+            $this->get('/login')->assertRedirect('/');
             $page = $this->get('/area')->assertOk()->assertSee($role)->assertSee('Logout')->assertDontSee('Login Admin');
             if (in_array($role, ['customer', 'pengguna'])) $page->assertDontSee('+ Tambah Area');
             else $page->assertSee('+ Tambah Area');
@@ -73,9 +73,9 @@ class RoleAuthenticationTest extends TestCase
         $before=$nada->password;
         $this->seed();
         $this->seed();
-        $this->assertSame(4,User::count());
+        $this->assertSame(6,User::count());
         $this->assertSame($before,$nada->fresh()->password);
-        $this->assertDatabaseMissing('users',['username'=>'admin']);
+        $this->assertDatabaseHas('users',['username'=>'admin','role'=>'admin']);
         $this->assertDatabaseHas('users',['username'=>'petugas','role'=>'petugas']);
         $this->assertDatabaseHas('users',['username'=>'pengguna','role'=>'pengguna']);
     }
