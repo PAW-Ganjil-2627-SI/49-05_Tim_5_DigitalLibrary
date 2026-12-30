@@ -1,4 +1,3 @@
-@auth
 @include('partials.tema')
 @php
     $ikon = [
@@ -13,18 +12,20 @@
     ];
     $user = auth()->user();
     $menu = [['home', 'home', 'rumah', 'Beranda']];
-    $menu[] = ['books.index', 'books.*', 'buku', 'Katalog Buku'];
-    $menu[] = ['buku.cari', 'buku.cari', 'cari', 'Cari Buku'];
-    if ($user->hasRole('admin', 'petugas')) {
+    if ($user) {
+        $menu[] = ['books.index', 'books.*', 'buku', 'Katalog Buku'];
+        $menu[] = ['buku.cari', 'buku.cari', 'cari', 'Cari Buku'];
+    }
+    if ($user?->hasRole('admin', 'petugas')) {
         $menu[] = ['anggota.index', 'anggota.*', 'kartu', 'Anggota & Kartu'];
         $menu[] = ['penerbit.index', 'penerbit.*', 'gedung', 'Penerbit & Supplier'];
     }
-    if ($user->hasRole('anggota') && $user->nomor_kartu) {
+    if ($user?->hasRole('anggota') && $user->nomor_kartu) {
         $menu[] = ['anggota.kartu-saya', 'anggota.*', 'kartu', 'Kartu Saya'];
     }
     $menu[] = ['area.index', 'area.*', 'kursi', 'Fasilitas & Area'];
     $menu[] = ['pengaduan.index', 'pengaduan.index', 'pesan', 'Buat Pengaduan'];
-    if ($user->can('akses-pengaduan')) {
+    if ($user?->can('akses-pengaduan')) {
         $menu[] = ['pengaduan.daftar', 'pengaduan.daftar', 'daftar', 'Daftar Aduan'];
     }
 @endphp
@@ -36,6 +37,7 @@
             {{ $label }}
         </a>
     @endforeach
+    @auth
     <div class="pd-user">
         <strong>{{ $user->username }}</strong>
         <small>{{ ucfirst($user->role) }}</small>
@@ -44,7 +46,12 @@
             <button type="submit">Logout</button>
         </form>
     </div>
+    @else
+    <div class="pd-user">
+        <strong>Tamu</strong>
+        <small>Belum login</small>
+        <a href="{{ route('login') }}" class="on" style="justify-content:center">Login</a>
+        <a href="{{ route('register') }}" style="justify-content:center">Daftar</a>
+    </div>
+    @endauth
 </aside>
-@else
-<a href="{{ route('login') }}" style="position:fixed;top:12px;right:16px;z-index:1000;background:#1f6fa8;color:#fff;padding:6px 14px;border-radius:8px;text-decoration:none;font:14px system-ui,sans-serif;">Login</a>
-@endauth
