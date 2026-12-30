@@ -44,6 +44,18 @@
         }
         .btn-tambah:hover { background-color: #27ae60; }
 
+        .btn-api {
+            background-color: #3498db;
+            color: white;
+            padding: 10px 15px;
+            text-decoration: none;
+            border-radius: 5px;
+            display: inline-block;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        .btn-api:hover { background-color: #2980b9; }
+
         .btn-logout {
             background-color: #e74c3c;
             color: white;
@@ -120,6 +132,8 @@
     @can('manage-penerbit')
         <a href="{{ route('penerbit.create') }}" class="btn-tambah">+ Tambah Penerbit Baru</a>
     @endcan
+
+    <a href="{{ url('/penerbit/referensi') }}" class="btn-api">🔎 Referensi Penerbit (API)</a>
 
     <table>
         <thead>
