@@ -4,16 +4,15 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\Rules\Password;
+use App\Models\User;
 
 class AuthController extends Controller
 {
     // Menampilkan halaman login
     public function showLogin()
     {
-    if (Auth::check()) {
-            if (in_array(Auth::user()->role, ['admin', 'petugas'])) {
-                return redirect()->route('area.index');
-            }
+        if (Auth::check()) {
             return redirect()->route('home');
         }
 
@@ -32,12 +31,6 @@ class AuthController extends Controller
             $request->session()->regenerate();
             $user = Auth::user();
 
-          if (in_array($user->role, ['admin', 'petugas'])) {
-                return redirect()
-                    ->route('area.index')
-                    ->with('success', 'Selamat datang, ' . $user->username . '!');
-            }
-
             return redirect()
                 ->route('home')
                 ->with('success', 'Selamat datang, ' . $user->username . '!');
@@ -48,6 +41,31 @@ class AuthController extends Controller
                 'username' => 'Username atau password salah.'
             ])
             ->onlyInput('username');
+    }
+
+    // Menampilkan halaman daftar
+    public function showRegister()
+    {
+        return view('auth.register');
+    }
+
+    // Menyimpan akun baru (selalu berperan "pengguna")
+    public function register(Request $request)
+    {
+        $data = $request->validate([
+            'username' => ['required', 'string', 'max:50', 'unique:users,username'],
+            'password' => ['required', 'confirmed', Password::min(8)->mixedCase()->numbers()->symbols()],
+        ]);
+
+        User::create([
+            'username' => $data['username'],
+            'password' => $data['password'],
+            'role' => 'pengguna',
+        ]);
+
+        return redirect()
+            ->route('login')
+            ->with('success', 'Akun berhasil dibuat. Silakan login.');
     }
 
     // Proses logout

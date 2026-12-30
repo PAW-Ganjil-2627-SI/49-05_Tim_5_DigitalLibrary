@@ -1,6 +1,6 @@
 @extends('layouts.anggota')
 
-@section('title', 'Sistem Manajemen Perpustakaan Digital')
+@section('title', 'Sistem Manajemen Digital Library Telkom University')
 
 @section('content')
 @php $user = auth()->user(); @endphp
@@ -9,7 +9,6 @@
     <div class="d-flex justify-content-between align-items-center mb-3">
         <h1 class="h3 fw-bold mb-0">Data Anggota</h1>
         <div class="d-flex gap-2">
-            <a href="{{ route('buku.cari') }}" class="btn btn-outline-secondary btn-sm">Cari Buku</a>
             @can('kartu-saya')
                 <a href="{{ route('anggota.kartu-saya') }}" class="btn btn-outline-primary btn-sm">Kartu Saya</a>
             @endcan

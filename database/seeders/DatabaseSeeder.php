@@ -12,6 +12,9 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
+        // Modul Katalog & Buku (Nada)
+        $this->call(BukuSeeder::class);
+
         // Provide accounts for both modules without resetting existing credentials.
        DB::transaction(function () {
             $accounts = [

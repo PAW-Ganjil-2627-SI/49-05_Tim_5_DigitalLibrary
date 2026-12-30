@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Perpustakaan Digital - Tambah Penerbit</title>
+    <title>Digital Library Telkom University - Tambah Penerbit</title>
     <style>
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -76,7 +76,7 @@
 @include('partials.navbar')
 
 <div class="container">
-    <h2>➕ Tambah Penerbit Baru</h2>
+    <h2>Tambah Penerbit Baru</h2>
 
     <!-- Form Pengiriman Data ke Method Store di Controller -->
     <form action="{{ route('penerbit.store') }}" method="POST">
@@ -120,7 +120,6 @@
 
         <div class="btn-container">
             <button type="submit" class="btn btn-simpan">Simpan Data</button>
-            <a href="{{ route('penerbit.index') }}" class="btn btn-kembali">Kembali</a>
         </div>
     </form>
 </div>

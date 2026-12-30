@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Perpustakaan Digital - Daftar Data Penerbit</title>
+    <title>Digital Library Telkom University - Daftar Data Penerbit</title>
     <style>
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -104,7 +104,7 @@
 
 <div class="container">
     <div class="header-top">
-        <h2>📚 Daftar Data Penerbit - Perpustakaan Digital</h2>
+        <h2>Daftar Data Penerbit - Digital Library Telkom University</h2>
     </div>
 
     @if(session('success'))
