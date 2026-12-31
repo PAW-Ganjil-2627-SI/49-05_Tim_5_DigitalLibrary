@@ -24,7 +24,7 @@ class AnggotaController extends Controller
                 });
             })
             ->orderBy('nama_anggota')
-            ->paginate(10)
+            ->paginate(4)
             ->withQueryString();
 
         return view('anggota.index', compact('anggota'));
