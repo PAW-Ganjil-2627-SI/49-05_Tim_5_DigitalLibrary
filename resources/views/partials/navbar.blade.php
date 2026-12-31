@@ -10,11 +10,12 @@
     ];
     $user = auth()->user();
     $menu = [['home', 'home', 'rumah', 'Beranda']];
-    if ($user) {
         $menu[] = ['books.index', 'books.*', 'buku', 'Katalog Buku'];
         $menu[] = ['buku.cari', 'buku.cari', 'cari', 'Cari Buku'];
-    }
-    if ($user?->hasRole('admin', 'petugas')) {
+    if (!$user) {
+        $menu[] = ['publik.anggota', 'publik.anggota', 'kartu', 'Anggota & Kartu'];
+        $menu[] = ['publik.penerbit', 'publik.penerbit', 'gedung', 'Penerbit & Supplier'];
+    } elseif ($user->hasRole('admin', 'petugas')) {
         $menu[] = ['anggota.index', 'anggota.*', 'kartu', 'Anggota & Kartu'];
         $menu[] = ['penerbit.index', 'penerbit.*', 'gedung', 'Penerbit & Supplier'];
     }

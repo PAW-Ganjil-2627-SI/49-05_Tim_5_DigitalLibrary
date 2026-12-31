@@ -13,7 +13,7 @@
     @endif
 
     <section class="card card-body">
-        @if (auth()->user()->hasRole('admin'))
+        @if (auth()->user()?->hasRole('admin'))
             <a href="{{ route('books.create') }}" class="btn btn-primary mb-3 align-self-start">+ Tambah Buku</a>
         @endif
 
@@ -27,7 +27,7 @@
                         <th scope="col">Tahun Terbit</th>
                         <th scope="col">Pengarang</th>
                         <th scope="col">Kategori Literatur</th>
-                        <th scope="col">Aksi</th>
+                        @auth<th scope="col">Aksi</th>@endauth
                     </tr>
                 </thead>
                 <tbody>
@@ -39,6 +39,7 @@
                             <td>{{ $book->tahun_terbit }}</td>
                             <td>{{ $book->pengarang }}</td>
                             <td><span class="badge text-bg-info">{{ $book->kategori }}</span></td>
+                            @auth
                             <td class="text-nowrap">
                                 @can('update', $book)
                                     <a href="{{ route('books.edit', $book) }}" class="btn btn-sm btn-outline-primary">Edit</a>
@@ -53,10 +54,11 @@
                                     </form>
                                 @endcan
                             </td>
+                            @endauth
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="7" class="text-center text-secondary">Belum ada data buku.</td>
+                            <td colspan="{{ auth()->check() ? 7 : 6 }}" class="text-center text-secondary">Belum ada data buku.</td>
                         </tr>
                     @endforelse
                 </tbody>
