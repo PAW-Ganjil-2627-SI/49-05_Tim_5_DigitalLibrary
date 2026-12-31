@@ -16,6 +16,8 @@
     }
     if ($user?->hasRole('admin', 'petugas')) {
         $menu[] = ['anggota.index', 'anggota.*', 'kartu', 'Anggota & Kartu'];
+        }
+    if ($user?->can('lihat-penerbit')) {
         $menu[] = ['penerbit.index', 'penerbit.*', 'gedung', 'Penerbit & Supplier'];
     }
     if ($user?->hasRole('anggota') && $user->nomor_kartu) {

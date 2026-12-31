@@ -58,6 +58,7 @@ class AppServiceProvider extends ServiceProvider
         // Policy & Gate Modul Penerbit (M. Rizki)
         Gate::policy(Penerbit::class, PenerbitPolicy::class);
 
+        Gate::define('lihat-penerbit', fn (User $user) => $user->hasRole('admin', 'petugas', 'supplier'));
         Gate::define('manage-penerbit', function (User $user) {
             return $user->hasRole('admin', 'petugas');
         });
