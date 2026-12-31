@@ -73,7 +73,7 @@ class RoleAuthenticationTest extends TestCase
         $before=$nada->password;
         $this->seed();
         $this->seed();
-        $this->assertSame(6,User::count());
+        $this->assertSame(8,User::count());
         $this->assertSame($before,$nada->fresh()->password);
         $this->assertDatabaseHas('users',['username'=>'admin','role'=>'admin']);
         $this->assertDatabaseHas('users',['username'=>'petugas','role'=>'petugas']);
@@ -87,6 +87,12 @@ class RoleAuthenticationTest extends TestCase
             $user=User::where('username',$role)->firstOrFail();
             $this->assertSame($role,$user->role);
             $this->assertTrue(Hash::check($role.'123',$user->password));
+        }
+        foreach (['jaky','nada','timothy','rizki'] as $nama) {
+            $anggota=User::where('username',$nama)->firstOrFail();
+            $this->assertSame('anggota',$anggota->role);
+            $this->assertNotNull($anggota->nomor_kartu);
+            $this->assertTrue(Hash::check($nama.'123',$anggota->password));
         }
         $user=User::create(['username'=>'new-user','password'=>'test']);
         $this->assertSame('pengguna',$user->fresh()->role);
