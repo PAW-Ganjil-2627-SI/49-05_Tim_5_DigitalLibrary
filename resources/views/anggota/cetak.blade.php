@@ -5,11 +5,10 @@
 @section('content')
 <div class="no-print mb-3">
     <button type="button" onclick="window.print()" class="btn btn-primary">Cetak</button>
-    <a href="{{ route('anggota.index') }}" class="btn btn-secondary">Kembali</a>
 </div>
 
 <div class="id-card">
-    <div class="id-card-header">KARTU ANGGOTA PERPUSTAKAAN DIGITAL</div>
+    <div class="id-card-header">KARTU ANGGOTA DIGITAL LIBRARY</div>
     <div class="id-card-body">
         <div class="id-card-nama">{{ $anggota->nama_anggota }}</div>
         <table class="id-card-info">

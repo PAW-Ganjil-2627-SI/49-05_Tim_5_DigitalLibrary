@@ -4,7 +4,7 @@
 
     <header>
         <div>
-            <p class="eyebrow">PERPUSTAKAAN DIGITAL</p>
+            <p class="eyebrow">DIGITAL LIBRARY TELKOM UNIVERSITY</p>
             <h1>Data Fasilitas Area</h1>
             <p>Kelola informasi fasilitas dan area perpustakaan dalam satu tempat.</p>
             @auth                

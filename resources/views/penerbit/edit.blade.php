@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Perpustakaan Digital - Edit Penerbit</title>
+    <title>Digital Library Telkom University - Edit Penerbit</title>
     <style>
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -121,7 +121,6 @@
 
         <div class="btn-container">
             <button type="submit" class="btn btn-update">Perbarui Data</button>
-            <a href="{{ route('penerbit.index') }}" class="btn btn-kembali">Kembali</a>
         </div>
     </form>
 </div>

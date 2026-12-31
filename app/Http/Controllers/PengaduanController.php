@@ -32,8 +32,11 @@ class PengaduanController extends Controller
 
         Pengaduan::create($data);
 
+        // Hanya admin dan customer yang boleh melihat daftar aduan
+        $tujuan = $request->user()?->can('akses-pengaduan') ? 'pengaduan.daftar' : 'pengaduan.index';
+
         return redirect()
-            ->route('pengaduan.daftar')
+            ->route($tujuan)
             ->with('success', 'Pengaduan berhasil dikirim.');
     }
 

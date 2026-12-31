@@ -1,24 +1,16 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\PengaduanController;
 use App\Http\Controllers\AuthController;
-use App\Http\Controllers\OpenLibraryController;
 use App\Http\Controllers\AreaController;
-use App\Http\Controllers\WeatherController;
 use App\Http\Controllers\PenerbitController;
-use App\Http\Controllers\PenerbitApiController;
 
 
 // ========================================
 // HALAMAN UTAMA
 // ========================================
 
-Route::get('/', [PengaduanController::class, 'index'])
-    ->name('home');
-
-Route::post('/pengaduan', [PengaduanController::class, 'store'])
-    ->name('pengaduan.store');
+Route::view('/', 'beranda')->name('home');
 
 
 // ========================================
@@ -33,26 +25,22 @@ Route::middleware('guest')->group(function () {
     Route::post('/login', [AuthController::class, 'login'])
         ->name('login.proses');
 
+    Route::get('/register', [AuthController::class, 'showRegister'])
+        ->name('register');
+
+    Route::post('/register', [AuthController::class, 'register'])
+        ->name('register.proses');
+
 });
 
 
 // ========================================
-// OPEN LIBRARY API
-// ========================================
-
-Route::get('/open-library', [OpenLibraryController::class, 'index'])
-    ->name('open-library.index');
-
-
-// ========================================
-// FASILITAS & AREA + PRAKIRAAN CUACA BMKG
+// FASILITAS & AREA
 // ========================================
 
 Route::get('/area', [AreaController::class, 'index'])
     ->name('area.index');
 
-Route::get('/cuaca', [WeatherController::class, 'index'])
-    ->name('cuaca.index');
 
 
 // ========================================
@@ -64,30 +52,6 @@ Route::middleware('auth')->group(function () {
     // LOGOUT
     Route::post('/logout', [AuthController::class, 'logout'])
         ->name('logout');
-
-
-    // ========================================
-    // AKSES PENGADUAN
-    // ========================================
-
-    Route::middleware('can:akses-pengaduan')->group(function () {
-
-        Route::get('/daftar-aduan', [PengaduanController::class, 'daftar'])
-            ->name('pengaduan.daftar');
-
-        Route::get('/pengaduan/{pengaduan}/edit', [PengaduanController::class, 'edit'])
-            ->name('pengaduan.edit')
-            ->can('update', 'pengaduan');
-
-        Route::put('/pengaduan/{pengaduan}', [PengaduanController::class, 'update'])
-            ->name('pengaduan.update')
-            ->can('update', 'pengaduan');
-
-        Route::delete('/pengaduan/{pengaduan}', [PengaduanController::class, 'destroy'])
-            ->name('pengaduan.destroy')
-            ->can('delete', 'pengaduan');
-
-    });
 
 
     // ========================================
@@ -121,9 +85,7 @@ Route::middleware('auth')->group(function () {
 
     Route::middleware('can:kelola-aduan')->group(function () {
 
-        Route::get('/admin/dashboard', function () {
-            return 'Halaman khusus Admin';
-        })->name('admin.dashboard');
+        Route::redirect('/admin/dashboard', '/')->name('admin.dashboard');
 
     });
 
@@ -134,9 +96,7 @@ Route::middleware('auth')->group(function () {
 
     Route::middleware('can:akses-customer')->group(function () {
 
-        Route::get('/customer/dashboard', function () {
-            return 'Halaman khusus Customer';
-        })->name('customer.dashboard');
+        Route::redirect('/customer/dashboard', '/')->name('customer.dashboard');
 
     });
 
@@ -152,13 +112,19 @@ Route::middleware('auth')->group(function () {
     Route::put('/penerbit/{penerbit}', [PenerbitController::class, 'update'])->can('update', 'penerbit')->name('penerbit.update');
     Route::delete('/penerbit/{penerbit}', [PenerbitController::class, 'destroy'])->can('delete', 'penerbit')->name('penerbit.destroy');
 });
-Route::get('/penerbit/referensi', [PenerbitApiController::class, 'index'])->name('penerbit.referensi');
 
 // ==========================================
 // MODUL ANGGOTA & KARTU (Jek)
 // ==========================================
-Route::get('/anggota', [\App\Http\Controllers\AnggotaController::class, 'index'])->name('anggota.index');
-Route::get('/cari-buku', [\App\Http\Controllers\PencarianBukuController::class, 'index'])->name('buku.cari');
+// Data anggota hanya untuk pengelola
+Route::get('/anggota', [\App\Http\Controllers\AnggotaController::class, 'index'])
+    ->middleware(['auth', 'role:admin,petugas'])
+    ->name('anggota.index');
+
+// Satu-satunya fitur API: Cari Buku (Open Library)
+Route::get('/cari-buku', [\App\Http\Controllers\PencarianBukuController::class, 'index'])
+    ->middleware('auth')
+    ->name('buku.cari');
 
 Route::middleware('auth')->group(function () {
     // Gate: khusus anggota yang punya kartu
@@ -191,5 +157,32 @@ Route::middleware('auth')->group(function () {
         Route::delete('/anggota/{anggota}', [\App\Http\Controllers\AnggotaController::class, 'destroy'])
             ->name('anggota.destroy')
             ->can('delete', 'anggota');
+    });
+});
+
+// ==========================================
+// MODUL KATALOG & BUKU (Nada)
+// ==========================================
+Route::middleware('auth')->group(function () {
+    // Lihat katalog: semua yang login
+    Route::get('/books', [\App\Http\Controllers\BookController::class, 'index'])->name('books.index');
+
+    // Tambah dan hapus: hanya admin
+    Route::middleware('role:admin')->group(function () {
+        Route::get('/books/create', [\App\Http\Controllers\BookController::class, 'create'])->name('books.create');
+        Route::post('/books', [\App\Http\Controllers\BookController::class, 'store'])->name('books.store');
+        Route::delete('/books/{book}', [\App\Http\Controllers\BookController::class, 'destroy'])
+            ->can('delete', 'book')
+            ->name('books.destroy');
+    });
+
+    // Edit: admin dan petugas, dicek lagi per buku oleh BookPolicy
+    Route::middleware('role:admin,petugas')->group(function () {
+        Route::get('/books/{book}/edit', [\App\Http\Controllers\BookController::class, 'edit'])
+            ->can('update', 'book')
+            ->name('books.edit');
+        Route::put('/books/{book}', [\App\Http\Controllers\BookController::class, 'update'])
+            ->can('update', 'book')
+            ->name('books.update');
     });
 });

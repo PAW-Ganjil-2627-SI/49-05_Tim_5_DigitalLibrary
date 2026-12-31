@@ -9,5 +9,5 @@
 <input type="hidden" name="ada_stopkontak" value="0"><label class="check"><input type="checkbox" name="ada_stopkontak" value="1" @checked(old('ada_stopkontak',$area->ada_stopkontak))> Stopkontak</label>
 <input type="hidden" name="ada_wifi" value="0"><label class="check"><input type="checkbox" name="ada_wifi" value="1" @checked(old('ada_wifi',$area->ada_wifi))> WiFi</label></fieldset>
 <label for="status">Ketersediaan Area</label><select id="status" name="ketersediaan_area" required><option value="">Pilih ketersediaan</option>@foreach(['tersedia','tidak tersedia'] as $status)<option value="{{ $status }}" @selected(old('ketersediaan_area',$area->ketersediaan_area)===$status)>{{ ucfirst($status) }}</option>@endforeach</select>
-<div class="actions"><a href="{{ route('area.index') }}">Kembali</a><button type="submit">Simpan Area</button></div></form></section>
+<div class="actions"><button type="submit">Simpan Area</button></div></form></section>
 @endsection

@@ -22,7 +22,7 @@ class PencarianBukuController extends Controller
         try {
             $response = Http::timeout(10)->get('https://openlibrary.org/search.json', [
                 'q' => $kataKunci,
-                'fields' => 'key,title,author_name,first_publish_year,cover_i,edition_count',
+                'fields' => 'key,title,author_name,first_publish_year,cover_i,cover_edition_key,edition_count',
                 'limit' => 10,
             ]);
 
