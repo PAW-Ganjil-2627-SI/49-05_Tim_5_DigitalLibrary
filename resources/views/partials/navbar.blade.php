@@ -33,7 +33,7 @@
     @endforeach
     @auth
     <div class="pd-user">
-        <strong>{{ $user->username }}</strong>
+        <strong>Selamat bertugas, {{ $user->username }}</strong>
         <small>{{ ucfirst($user->role) }}</small>
         <form action="{{ route('logout') }}" method="POST">
             @csrf
@@ -46,6 +46,8 @@
         <small>Belum login</small>
         <a href="{{ route('login') }}" class="on" style="justify-content:center">Login</a>
         <a href="{{ route('register') }}" style="justify-content:center">Daftar</a>
+
+        
     </div>
     @endauth
 </aside>

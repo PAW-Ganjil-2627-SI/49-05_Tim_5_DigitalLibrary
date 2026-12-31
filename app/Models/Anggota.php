@@ -50,7 +50,7 @@ class Anggota extends Model
     public static function validationRules(bool $isCreate): array
     {
         $rules = [
-            'nama_anggota'     => ['required', 'string', 'max:100'],
+            'nama_anggota'     => ['required', 'string', 'min: 3', 'max:40'],
             'email'            => ['required', 'email', 'max:100'],
             'no_hp'            => ['required', 'regex:/^[0-9+\-\s]{8,20}$/'],
             'alamat'           => ['required', 'string', 'max:255'],
