@@ -5,7 +5,7 @@
 @section('content')
     <section class="kartu w-100" style="max-width: 420px;">
         <h1>Login</h1>
-        <p class="text-secondary">Masuk ke Digital Library.</p>
+        <p class="text-secondary">Masuk ke Perpustakaan Library.</p>
 
         @if (session('success'))
             <div class="alert alert-success" role="alert">{{ session('success') }}</div>
