@@ -1,3 +1,4 @@
+@auth
 @include('partials.tema')
 @php
     $ikon = [
@@ -31,7 +32,6 @@
             {{ $label }}
         </a>
     @endforeach
-    @auth
     <div class="pd-user">
         <strong>{{ $user->username }}</strong>
         <small>{{ ucfirst($user->role) }}</small>
@@ -40,12 +40,7 @@
             <button type="submit">Logout</button>
         </form>
     </div>
-    @else
-    <div class="pd-user">
-        <strong>Tamu</strong>
-        <small>Belum login</small>
-        <a href="{{ route('login') }}" class="on" style="justify-content:center">Login</a>
-        <a href="{{ route('register') }}" style="justify-content:center">Daftar</a>
-    </div>
-    @endauth
 </aside>
+@else
+<a href="{{ route('login') }}" style="position:fixed;top:12px;right:16px;z-index:1000;background:#1f6fa8;color:#fff;padding:6px 14px;border-radius:8px;text-decoration:none;font:14px system-ui,sans-serif;">Login</a>
+@endauth
