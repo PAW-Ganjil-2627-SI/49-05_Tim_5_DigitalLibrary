@@ -23,7 +23,10 @@ Buka http://127.0.0.1:8000
 | petugas | petugas123 |
 | customer | customer123 |
 | pengguna | pengguna123 |
-| jaky | anggota123 |
+| jaky | jaky123 |
+| nada | nada123 |
+| timothy | timothy123 |
+| rizki | rizki123 |
 
 ## Tes
 
