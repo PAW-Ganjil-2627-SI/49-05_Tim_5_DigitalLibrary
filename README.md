@@ -1,6 +1,6 @@
 # Digital Library Telkom University
 
-Website perpustakaan digital (Laravel 12): katalog buku, cari buku (Open Library), anggota & kartu, penerbit & supplier, fasilitas & area, dan pengaduan.
+Website perpustakaan digital (Laravel 12): katalog buku, cari buku (Open Library), anggota & kartu, penerbit & supplier, fasilitas & area.
 
 ## Cara menjalankan
 
