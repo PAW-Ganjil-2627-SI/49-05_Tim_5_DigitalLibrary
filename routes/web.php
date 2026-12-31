@@ -122,8 +122,26 @@ Route::get('/anggota', [\App\Http\Controllers\AnggotaController::class, 'index']
     ->name('anggota.index');
 
 // Satu-satunya fitur API: Cari Buku (Open Library)
+Route::get('/books', [\App\Http\Controllers\BookController::class, 'index'])->name('books.index');
+
+Route::middleware('guest')->prefix('publik')->name('publik.')->group(function () {
+    Route::get('/anggota', function () {
+        $rows = \App\Models\Anggota::selectRaw('tipe_keanggotaan as label, COUNT(*) as nilai')
+            ->groupBy('tipe_keanggotaan')->orderBy('tipe_keanggotaan')->get();
+        return view('ringkasan', ['rows' => $rows, 'title' => 'Anggota & Kartu',
+            'columns' => ['Tipe Keanggotaan', 'Jumlah Anggota']]);
+    })->name('anggota');
+
+    Route::get('/penerbit', function () {
+        $rows = \App\Models\Penerbit::orderBy('nama_penerbit')
+            ->get(['nama_penerbit as label', 'wilayah_asal as nilai']);
+        return view('ringkasan', ['rows' => $rows, 'title' => 'Penerbit & Supplier',
+            'columns' => ['Nama Penerbit', 'Wilayah Asal']]);
+    })->name('penerbit');
+});
+
 Route::get('/cari-buku', [\App\Http\Controllers\PencarianBukuController::class, 'index'])
-    ->middleware('auth')
+    ->middleware('throttle:20,1')
     ->name('buku.cari');
 
 Route::middleware('auth')->group(function () {
@@ -165,7 +183,6 @@ Route::middleware('auth')->group(function () {
 // ==========================================
 Route::middleware('auth')->group(function () {
     // Lihat katalog: semua yang login
-    Route::get('/books', [\App\Http\Controllers\BookController::class, 'index'])->name('books.index');
 
     // Tambah dan hapus: hanya admin
     Route::middleware('role:admin')->group(function () {
