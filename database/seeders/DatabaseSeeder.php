@@ -27,6 +27,7 @@ class DatabaseSeeder extends Seeder
                 ['username' => 'admin', 'password' => 'admin123', 'role' => 'admin'],
                 ['username' => 'petugas', 'password' => 'petugas123', 'role' => 'petugas'],
                 ['username' => 'customer', 'password' => 'customer123', 'role' => 'customer'],
+                ['username' => 'supplier', 'password' => 'supplier123', 'role' => 'supplier'],
                 ['username' => 'pengguna', 'password' => 'pengguna123', 'role' => 'pengguna'],
             ];
 
