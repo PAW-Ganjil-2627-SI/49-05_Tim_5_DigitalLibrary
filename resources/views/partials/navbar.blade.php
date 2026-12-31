@@ -1,8 +1,7 @@
+@auth
 @include('partials.tema')
 @php
     $ikon = [
-        'pesan'   => '<path d="M4 5h16v11H9l-5 4z"/>',
-        'daftar'  => '<path d="M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1"/>',
         'rumah'   => '<path d="M3 11l9-8 9 8M5 10v10h14V10"/>',
         'buku'    => '<path d="M4 4h6a2 2 0 012 2v14a3 3 0 00-3-2H4zM20 4h-6a2 2 0 00-2 2v14a3 3 0 013-2h5z"/>',
         'cari'    => '<circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/>',
@@ -26,10 +25,6 @@
         $menu[] = ['anggota.kartu-saya', 'anggota.*', 'kartu', 'Kartu Saya'];
     }
     $menu[] = ['area.index', 'area.*', 'kursi', 'Fasilitas & Area'];
-    $menu[] = ['pengaduan.index', 'pengaduan.index', 'pesan', 'Buat Pengaduan'];
-    if ($user?->can('akses-pengaduan')) {
-        $menu[] = ['pengaduan.daftar', 'pengaduan.daftar', 'daftar', 'Daftar Aduan'];
-    }
 @endphp
 <aside class="pd-nav">
     <a class="pd-brand" href="{{ route('home') }}">Digital Library<br>Telkom University</a>
@@ -39,7 +34,6 @@
             {{ $label }}
         </a>
     @endforeach
-    @auth
     <div class="pd-user">
         <strong>{{ $user->username }}</strong>
         <small>{{ ucfirst($user->role) }}</small>
@@ -48,12 +42,7 @@
             <button type="submit">Logout</button>
         </form>
     </div>
-    @else
-    <div class="pd-user">
-        <strong>Tamu</strong>
-        <small>Belum login</small>
-        <a href="{{ route('login') }}" class="on" style="justify-content:center">Login</a>
-        <a href="{{ route('register') }}" style="justify-content:center">Daftar</a>
-    </div>
-    @endauth
 </aside>
+@else
+<a href="{{ route('login') }}" style="position:fixed;top:12px;right:16px;z-index:1000;background:#1f6fa8;color:#fff;padding:6px 14px;border-radius:8px;text-decoration:none;font:14px system-ui,sans-serif;">Login</a>
+@endauth

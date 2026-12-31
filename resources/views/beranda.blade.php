@@ -1,12 +1,19 @@
-@extends('layouts.katalog')
+@extends(auth()->check() ? 'layouts.katalog' : 'layouts.auth')
 
 @section('title', 'Beranda')
 
 @section('content')
-    @if (session('success'))
-        <div class="alert alert-success">{{ session('success') }}</div>
-    @endif
-
+    @guest
+        <section class="kotak text-center">
+            @include('partials.logo')
+            <h1 class="h3 fw-bold mt-3 mb-4">Digital Library Telkom University</h1>
+            @if (session('success'))
+                <div class="alert alert-success">{{ session('success') }}</div>
+            @endif
+            <a href="{{ route('login') }}" class="btn btn-utama w-100 mb-2">Login</a>
+            <a href="{{ route('register') }}" class="btn btn-outline-primary w-100">Daftar</a>
+        </section>
+    @else
         @php
             $keunggulan = [
                 ['Baca Kapan Saja', 'Temukan bacaan yang kamu butuhkan dari mana pun, dengan nyaman.', '<path d="M4 5h6a2 2 0 012 2v12a3 3 0 00-3-2H4zM20 5h-6a2 2 0 00-2 2v12a3 3 0 013-2h5z"/>'],
@@ -35,4 +42,5 @@
                 @endforeach
             </div>
         </div>
+    @endguest
 @endsection
