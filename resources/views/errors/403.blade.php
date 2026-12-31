@@ -1,41 +1,11 @@
-<!DOCTYPE html>
-<html lang="id">
+@extends('layouts.auth')
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+@section('title', 'Akses Ditolak')
 
-    <title>403 - Akses Ditolak</title>
-
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-        rel="stylesheet">
-</head>
-
-<body class="bg-light">
-
-    <div class="container min-vh-100 d-flex justify-content-center align-items-center">
-
-        <div class="card shadow-sm text-center p-5" style="max-width: 400px;">
-
-            <h1 class="display-1 fw-bold text-danger">
-                403
-            </h1>
-
-            <h3 class="fw-bold mb-3">
-                Akses Ditolak
-            </h3>
-
-            <p class="text-muted">
-                {{ $exception->getMessage() ?: 'Anda tidak memiliki hak akses.' }}
-            </p>
-
-            <a href="{{ route('home') }}" class="btn btn-primary mt-3">
-                Kembali ke Beranda
-            </a>
-
-        </div>
-
-    </div>
-
-</body>
-</html>
+@section('content')
+    <section class="kartu w-100 text-center" style="max-width: 420px;">
+        <h1 class="display-4">403</h1>
+        <p class="text-secondary">{{ $exception->getMessage() ?: 'Anda tidak memiliki hak akses.' }}</p>
+        <a href="{{ route('books.index') }}" class="btn btn-utama">Kembali ke Daftar Buku</a>
+    </section>
+@endsection

@@ -7,23 +7,18 @@ use Illuminate\Foundation\Configuration\Middleware;
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
         web: __DIR__.'/../routes/web.php',
-        api: __DIR__.'/../routes/api.php',
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
     )
-    ->withMiddleware(function (Middleware $middleware): void {
-
-        // Mendaftarkan alias middleware
+    ->withMiddleware(function (Middleware $middleware) {
+        // Nama pendek untuk middleware CekRole
         $middleware->alias([
-            'role' => \App\Http\Middleware\CheckRole::class,
-            'api.basic' => \App\Http\Middleware\ApiBasicAuth::class,
+            'role' => \App\Http\Middleware\CekRole::class,
         ]);
 
-        // Mengarahkan pengguna yang belum login
+        // Tamu yang membuka halaman terkunci diarahkan ke login
         $middleware->redirectGuestsTo(fn () => route('login'));
-        $middleware->redirectUsersTo(fn () => route('home'));
-
     })
-    ->withExceptions(function (Exceptions $exceptions): void {
+    ->withExceptions(function (Exceptions $exceptions) {
         //
-    })->create(); 
+    })->create();

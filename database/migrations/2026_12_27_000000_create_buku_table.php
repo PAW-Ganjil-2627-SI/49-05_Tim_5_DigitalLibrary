@@ -8,23 +8,23 @@ return new class extends Migration
 {
     public function up(): void
     {
-        // Tidak membuat ulang kalau tabel buku sudah ada
+        // Jika tabel sudah ada, tidak dilakukan apa pun
         if (Schema::hasTable('buku')) {
             return;
         }
 
         Schema::create('buku', function (Blueprint $table) {
-            $table->id();
-            $table->string('judul');
+            $table->integer('id', true);
+            $table->string('judul', 255);
             $table->string('isbn', 30);
             $table->year('tahun_terbit');
             $table->string('pengarang', 150);
-            $table->string('kategori', 50);
+            $table->string('kategori', 100);
         });
     }
 
     public function down(): void
     {
-        Schema::dropIfExists('buku');
+        // Sengaja kosong supaya rollback tidak menghapus data buku
     }
 };

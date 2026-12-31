@@ -1,4 +1,4 @@
-@extends('layouts.katalog')
+@extends('layouts.app')
 
 @section('title', 'Tambah Buku')
 
@@ -12,7 +12,7 @@
         <div class="alert alert-danger" role="alert">{{ $errors->first() }}</div>
     @endif
 
-    <section class="card card-body">
+    <section class="kartu form-buku">
         <form action="{{ route('books.store') }}" method="POST">
             @csrf
 
@@ -42,7 +42,7 @@
                 </select>
             </div>
 
-            <button type="submit" class="btn btn-primary">Simpan</button>
+            <button type="submit" class="btn btn-utama">Simpan</button>
             <a href="{{ route('books.index') }}" class="btn btn-outline-secondary">Batal</a>
         </form>
     </section>

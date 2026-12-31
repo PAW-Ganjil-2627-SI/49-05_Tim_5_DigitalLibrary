@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Book;
+use App\Models\Table;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 

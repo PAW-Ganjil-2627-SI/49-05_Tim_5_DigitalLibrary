@@ -1,0 +1,55 @@
+/* Digital Library - biru muda dan putih */
+:root {
+    --biru: #1f6fa8;
+    --biru-muda: #dcefff;
+    --latar: #f5faff;
+}
+
+body {
+    margin: 0;
+    display: flex;
+    min-height: 100vh;
+    background: var(--latar);
+}
+
+.sidebar {
+    width: 240px;
+    flex-shrink: 0;
+    padding: 1.5rem 1rem;
+    background: var(--biru-muda);
+}
+
+.sidebar h2 { font-size: 1.35rem; font-weight: 700; color: var(--biru); margin-bottom: .25rem; }
+.sidebar p  { font-size: .85rem; color: #4a6272; margin-bottom: 1.5rem; }
+
+.sidebar .nav-link { color: #17496e; margin-bottom: .25rem; }
+.sidebar .nav-link:hover { background: #fff; }
+.sidebar .nav-link.active { background: var(--biru); color: #fff; }
+
+.konten { flex: 1; min-width: 0; display: flex; flex-direction: column; padding: 2rem; }
+.konten main { flex: 1; }
+.konten h1 { font-size: 1.75rem; font-weight: 700; color: var(--biru); }
+.konten footer { text-align: center; font-size: .85rem; color: #6c7a86; padding-top: 2rem; }
+
+.kartu {
+    background: #fff;
+    border: 1px solid var(--biru-muda);
+    border-radius: 12px;
+    padding: 1.5rem;
+}
+
+.form-buku { max-width: 640px; }
+
+.table thead th { background: var(--biru-muda); color: #17496e; white-space: nowrap; }
+
+.btn-utama { background: var(--biru); color: #fff; }
+.btn-utama:hover, .btn-utama:focus-visible { background: #17567f; color: #fff; }
+
+.label-kategori { background: var(--biru-muda); color: #17496e; }
+
+/* Layar kecil: sidebar pindah ke atas */
+@media (max-width: 768px) {
+    body { flex-direction: column; }
+    .sidebar { width: 100%; }
+    .konten { padding: 1rem; }
+}

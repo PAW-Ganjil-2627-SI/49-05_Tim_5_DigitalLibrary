@@ -2,24 +2,18 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rules\Password;
-use App\Models\User;
 
 class AuthController extends Controller
 {
-    // Menampilkan halaman login
     public function showLogin()
     {
-        if (Auth::check()) {
-            return redirect()->route('home');
-        }
-
         return view('auth.login');
     }
 
-    // Memproses login
     public function login(Request $request)
     {
         $credentials = $request->validate([
@@ -27,57 +21,51 @@ class AuthController extends Controller
             'password' => ['required', 'string'],
         ]);
 
-       if (Auth::attempt($credentials, $request->boolean('remember'))) {
+        if (Auth::attempt($credentials, $request->boolean('remember'))) {
             $request->session()->regenerate();
-            $user = Auth::user();
 
-            return redirect()
-                ->route('home')
-                ->with('success', 'Selamat datang, ' . $user->username . '!');
+            return redirect()->intended(route('books.index'))
+                ->with('success', 'Selamat datang, ' . Auth::user()->username . '!');
         }
 
         return back()
-            ->withErrors([
-                'username' => 'Username atau password salah.'
-            ])
+            ->withErrors(['username' => 'Username atau password salah.'])
             ->onlyInput('username');
     }
 
-    // Menampilkan halaman daftar
     public function showRegister()
     {
         return view('auth.register');
     }
 
-    // Menyimpan akun baru (selalu berperan "pengguna")
     public function register(Request $request)
     {
         $data = $request->validate([
-            'username' => ['required', 'string', 'max:50', 'unique:users,username'],
+            'username' => ['required', 'string', 'alpha_dash', 'min:3', 'max:50', 'unique:users,username'],
             'password' => ['required', 'confirmed', Password::min(8)->mixedCase()->numbers()->symbols()],
+        ], [
+            'username.unique'     => 'Username sudah dipakai.',
+            'username.alpha_dash' => 'Username hanya boleh huruf, angka, strip, dan garis bawah.',
+            'username.min'        => 'Username minimal 3 karakter.',
+            'password.confirmed'  => 'Konfirmasi password tidak sama.',
         ]);
 
+        // Role ditentukan di server, bukan dari formulir
         User::create([
             'username' => $data['username'],
-            'password' => $data['password'],
-            'role' => 'pengguna',
+            'password' => $data['password'], // otomatis di-hash oleh Model User
+            'role'     => 'user',
         ]);
 
-        return redirect()
-            ->route('login')
-            ->with('success', 'Akun berhasil dibuat. Silakan login.');
+        return redirect()->route('login')->with('success', 'Registrasi berhasil. Silakan login.');
     }
 
-    // Proses logout
     public function logout(Request $request)
     {
         Auth::logout();
-
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()
-            ->route('home')
-            ->with('success', 'Anda berhasil logout.');
+        return redirect()->route('login')->with('success', 'Anda berhasil logout.');
     }
 }

@@ -14,8 +14,8 @@ class BookPolicy
             return true;
         }
 
-        // Petugas tidak boleh mengubah buku Referensi
-        return $user->hasRole('petugas') && $book->kategori !== 'Referensi';
+        // Peran user tidak boleh mengubah buku Referensi
+        return $user->hasRole('user') && $book->kategori !== 'Referensi';
     }
 
     // Boleh menghapus buku INI?
