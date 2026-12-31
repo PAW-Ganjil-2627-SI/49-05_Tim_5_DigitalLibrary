@@ -23,7 +23,6 @@ class DatabaseSeeder extends Seeder
         // Provide accounts for both modules without resetting existing credentials.
        DB::transaction(function () {
             $accounts = [
-                ['username' => 'nada', 'password' => 'nada123', 'role' => 'admin'],
                 ['username' => 'admin', 'password' => 'admin123', 'role' => 'admin'],
                 ['username' => 'petugas', 'password' => 'petugas123', 'role' => 'petugas'],
                 ['username' => 'customer', 'password' => 'customer123', 'role' => 'customer'],
@@ -40,21 +39,31 @@ class DatabaseSeeder extends Seeder
                 );
             }
 
-            Anggota::firstOrCreate(
-                ['nomor_kartu' => '2301010002'],
-                [
-                    'nama_anggota' => 'AZ ZAKY MUHARRAM',
-                    'tipe_keanggotaan' => 'Mahasiswa',
-                    'status_id_card' => 'Belum Dicetak',
-                    'tanggal_daftar' => now()->toDateString(),
-                    'masa_berlaku' => now()->addYears(4)->toDateString(),
-                ]
-            );
+            // Akun anggota kelompok, masing-masing punya kartu
+            $tim = [
+                ['jaky', '2301010002', 'AZ ZAKY MUHARRAM'],
+                ['nada', '2301010003', 'NADA NADIYA'],
+                ['timothy', '2301010004', 'TIMOTHY WILBERT JACONIAS NARUA'],
+                ['rizki', '2301010005', 'M. RIZKI RAMADHANI'],
+            ];
 
-            User::firstOrCreate(
-                ['username' => 'jaky'],
-                ['password' => 'anggota123', 'role' => 'anggota', 'nomor_kartu' => '2301010002']
-            );
+            foreach ($tim as [$username, $kartu, $nama]) {
+                Anggota::firstOrCreate(
+                    ['nomor_kartu' => $kartu],
+                    [
+                        'nama_anggota' => $nama,
+                        'tipe_keanggotaan' => 'Mahasiswa',
+                        'status_id_card' => 'Aktif',
+                        'tanggal_daftar' => now()->toDateString(),
+                        'masa_berlaku' => now()->addYears(4)->toDateString(),
+                    ]
+                );
+
+                User::firstOrCreate(
+                    ['username' => $username],
+                    ['password' => $username.'123', 'role' => 'anggota', 'nomor_kartu' => $kartu]
+                );
+            }
         });
     }
 }
